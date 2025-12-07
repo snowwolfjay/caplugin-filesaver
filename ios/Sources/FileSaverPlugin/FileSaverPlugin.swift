@@ -10,14 +10,19 @@ public class FileSaverPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "FileSaverPlugin"
     public let jsName = "FileSaver"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "sendChunk", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "cleanup", returnType: CAPPluginReturnPromise)
     ]
     private let implementation = FileSaver()
 
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
-        call.resolve([
-            "value": implementation.echo(value)
-        ])
+    
+    // 发送文件块方法
+    @objc func sendChunk(_ call: CAPPluginCall) {
+        this.implementation.sendChunk(call)
+    }
+    
+    // 清理旧文件方法
+    @objc func cleanup(_ call: CAPPluginCall) {
+        this.implementation.cleanup(call)
     }
 }
